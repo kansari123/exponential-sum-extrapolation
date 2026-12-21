@@ -1,0 +1,112 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Base.lean
+Checking Legendre.lean
+'Sharp.L_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Normalized.lean
+'Sharp.kernel_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Top.lean
+Checking Span.lean
+'Sharp.span_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Riemann.lean
+'Sharp.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.pass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dual.lean
+'Sharp.discrete_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lifting.lean
+'Sharp.lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Collision.lean
+Checking Core.lean
+Checking Filter.lean
+Checking Formal.lean
+Checking Division.lean
+'Sharp.shifted_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assemble.lean
+'Sharp.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Beta.lean
+'Sharp.beta_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quadrature.lean
+'Sharp.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecStep.lean
+'Sharp.rec_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Simplex.lean
+'Sharp.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean
+'Sharp.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LegendreFormula.lean
+'Sharp.L_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rescale.lean
+'Sharp.P_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Distinct.lean
+'Sharp.zhang_lub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.endpoint_lub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main.lean
+Sharp.extrapolation {q : ℕ} (hq : 0 < q) (u : ℝ) (hu : 0 ≤ u) :
+  let K := ∑ j ∈ Finset.range q, (2 * ↑j + 1) * Sharp.P j (1 + 2 * u) ^ 2;
+  (∀ (a w : Fin q → ℂ),
+      (∀ (i : Fin q), 0 ≤ (w i).re) → ‖Sharp.wave a w (-u)‖ ^ 2 ≤ K * ∫ (t : ℝ) in 0 ..1, ‖Sharp.wave a w t‖ ^ 2) ∧
+    IsLUB (Sharp.distinctRatios q 0 1 (-u)) K
+Sharp.erdelyi {q : ℕ} (hq : 0 < q) (a w : Fin q → ℂ) (hw : ∀ (i : Fin q), 0 ≤ (w i).re) :
+  ‖Sharp.wave a w 0‖ ≤ ↑q * √(∫ (t : ℝ) in 0 ..1, ‖Sharp.wave a w t‖ ^ 2)
+Sharp.erdelyi_sharp {q : ℕ} (hq : 0 < q) :
+  IsLUB
+    {y |
+      ∃ a w,
+        (∀ (i : Fin q), 0 ≤ (w i).re) ∧
+          0 < ∫ (t : ℝ) in 0 ..1, ‖Sharp.wave a w t‖ ^ 2 ∧
+            y = ‖Sharp.wave a w 0‖ / √(∫ (t : ℝ) in 0 ..1, ‖Sharp.wave a w t‖ ^ 2)}
+    ↑q
+Sharp.zhang {q : ℕ} (hq : 0 < q) (x : ℝ) (hx : 1 ≤ x) :
+  IsLUB
+    {y |
+      ∃ a v,
+        0 < ∫ (t : ℝ) in -1 ..1, ‖Sharp.fourier a v t‖ ^ 2 ∧
+          y = ‖Sharp.fourier a v x‖ ^ 2 / ∫ (t : ℝ) in -1 ..1, ‖Sharp.fourier a v t‖ ^ 2}
+    ((∑ j ∈ Finset.range q, (2 * ↑j + 1) * Sharp.P j x ^ 2) / 2)
+Sharp.zhang_exactly_q {q : ℕ} (hq : 0 < q) (x : ℝ) (hx : 1 ≤ x) :
+  IsLUB (Sharp.distinctRatios q (-1) 1 x) ((∑ j ∈ Finset.range q, (2 * ↑j + 1) * Sharp.P j x ^ 2) / 2)
+'Sharp.extrapolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.erdelyi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.erdelyi_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.zhang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.zhang_exactly_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit.lean
+StatementAudit.endpoint {q : ℕ} (hq : 0 < q) (a w : Fin q → ℂ) (hw : ∀ (i : Fin q), 0 ≤ (w i).re) :
+  ‖∑ i, a i‖ ≤ ↑q * √(∫ (t : ℝ) in 0 ..1, ‖∑ i, a i * Complex.exp (w i * ↑t)‖ ^ 2)
+StatementAudit.finite_interval {q : ℕ} (hq : 0 < q) (x : ℝ) (hx : 1 ≤ x) :
+  IsLUB
+    {y |
+      ∃ a v,
+        0 < ∫ (t : ℝ) in -1 ..1, ‖∑ i, a i * Complex.exp (Complex.I * ↑(v i) * ↑t)‖ ^ 2 ∧
+          y =
+            ‖∑ i, a i * Complex.exp (Complex.I * ↑(v i) * ↑x)‖ ^ 2 /
+              ∫ (t : ℝ) in -1 ..1, ‖∑ i, a i * Complex.exp (Complex.I * ↑(v i) * ↑t)‖ ^ 2}
+    ((∑ j ∈ Finset.range q,
+        (2 * ↑j + 1) * (∑ k ∈ Finset.range (j + 1), ↑(j.choose k) * ↑((j + k).choose k) * ((x - 1) / 2) ^ k) ^ 2) /
+      2)
+'StatementAudit.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.finite_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.fourier_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.zhang_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+StatementAudit.zhang_supremum {q : ℕ} (hq : 0 < q) (x : ℝ) (hx : 1 ≤ x) :
+  sSup
+      {y |
+        ∃ a v, Sharp.fourier a v ≠ 0 ∧ y = ‖Sharp.fourier a v x‖ ^ 2 / ∫ (t : ℝ) in -1 ..1, ‖Sharp.fourier a v t‖ ^ 2} =
+    (∑ j ∈ Finset.range q, (2 * ↑j + 1) * Sharp.P j x ^ 2) / 2
+'StatementAudit.endpoint_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.fourier_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+The eleven final axiom checks passed.
+Replaying 239 theorems and their dependencies (277 project declarations, 24 modules).
+Kernel replay passed for Sharp.erdelyi
+Kernel replay passed for Sharp.erdelyi_sharp
+Kernel replay passed for Sharp.zhang
+Kernel replay passed for Sharp.zhang_exactly_q
+Kernel replay passed for Sharp.extrapolation
+Kernel replay passed for StatementAudit.endpoint
+Kernel replay passed for StatementAudit.finite_interval
+Kernel replay passed for StatementAudit.fourier_positive_iff
+Kernel replay passed for StatementAudit.zhang_supremum
+Kernel replay passed for StatementAudit.endpoint_control
+Kernel replay passed for StatementAudit.fourier_control
+All project theorems and their project dependencies replayed.

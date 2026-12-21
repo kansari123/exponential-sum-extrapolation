@@ -1,0 +1,866 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.65in,centering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{19,67,101}
+\usepackage[unicode,colorlinks=true,allcolors=linkblue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sharp extrapolation of exponential sums},
+ pdfauthor={Kamran Ansari},pdfsubject={Approximation theory and harmonic analysis}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{^{\mathsf T}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\spanC}{span}
+\begin{document}
+\title[Sharp extrapolation of exponential sums]{\large Sharp extrapolation of exponential sums}
+\author{Kamran Ansari}
+\address{Stanford University, Stanford, CA 94305, USA}
+\date{December 2026}
+\subjclass[2020]{Primary 41A17. Secondary 42A05, 42C05.}
+\keywords{Exponential sums, extrapolation, Nikol'skii inequalities}
+\begin{abstract}
+We determine the sharp bound on the magnitude of a sum of \(q\)
+exponentials at any point \(x\le0\) in terms of its \(L^2[0,1]\) norm.
+For exponents with nonnegative real parts, the optimal constant
+equals that for polynomials of degree less than \(q\). This gives
+Erd\'elyi's conjectured endpoint constant \(q\) and proves equality
+in Zhang's finite-interval Legendre bound. We transfer polynomial
+prediction weights on a grid to exponential sums without increasing
+their Euclidean norm. We also characterize nearly optimal spectra
+and compute the leading loss, linear in the real parts and quadratic
+in the frequency spread.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose the sum of two complex oscillations has root mean square
+one on \([0,1]\). How large can its magnitude be at \(t=1\)?
+What about \(t=3/2\)?
+The sharp bounds are \(2\) and \(\sqrt{13}\), respectively. They
+are the same bounds one gets for a straight line. With suitable coefficients, two nearby frequencies
+can approach either bound. If they coincide, the magnitude is identically one.
+
+For \(q\) oscillations, polynomials of degree less than \(q\)
+play the role of lines. We prove the comparison by
+extrapolating to the left, where the same bound holds for a larger
+class of exponents.
+
+For an integer \(q\ge1\), put
+\[
+ \EE_q^+=\left\{f(t)=\sum_{\ell=1}^q c_\ell e^{w_\ell t}:
+      c_\ell,w_\ell\in\C,\ \re w_\ell\ge0\right\}.
+\]
+Let \(\FF_q\) denote the subclass obtained by taking
+\(w_\ell=\ii\lambda_\ell\) with \(\lambda_\ell\in\R\).
+We allow zero coefficients and repetitions. All interval norms use
+Lebesgue measure, without normalization. A nonzero sum has positive
+interval norm by analyticity. Let \(P_j\) be the Legendre
+polynomial with \(P_j(1)=1\), and set
+\begin{equation}\label{eq:K}
+ K_q(u)=\sum_{j=0}^{q-1}(2j+1)P_j(1+2u)^2,\qquad u\ge0 .
+\end{equation}
+
+\begin{theorem}[Sharp extrapolation]\label{thm:main}
+For every \(q\ge1\) and \(u\ge0\),
+\begin{equation}\label{eq:main}
+ \sup_{0\ne f\in\EE_q^+}
+ \frac{|f(-u)|^2}{\int_0^1 |f(t)|^2\dd t}
+ =
+ \sup_{0\ne f\in\FF_q}
+ \frac{|f(-u)|^2}{\int_0^1 |f(t)|^2\dd t}
+ = K_q(u).
+\end{equation}
+The Fourier supremum is unchanged if all \(q\) frequencies are distinct
+and all coefficients are nonzero.
+\end{theorem}
+
+Reflection \(t\mapsto1-t\) preserves \(\FF_q\) and its interval norm.
+Thus for Fourier sums the same formula applies at \(1+u\).
+For example, \(K_2(u)=1+3(1+2u)^2\). Taking square roots at \(u=0\)
+and \(u=1/2\) gives the bounds in the opening example.
+
+The shifted Legendre polynomials \(\sqrt{2j+1}\,P_j(1-2t)\),
+\(0\le j<q\), form an orthonormal basis of the polynomials of degree
+less than \(q\) on \([0,1]\). Thus \(K_q(u)\) is the squared norm of
+evaluation at \(-u\) on that space. One direction of \eqref{eq:main}
+is suggested by the limit
+\[
+ \frac{e^{\ii\varepsilon t}-1}{\ii\varepsilon}\longrightarrow t.
+\]
+Substitution into any polynomial of degree less than \(q\) gives a
+sum of at most \(q\) oscillations. The main task is to prove the reverse bound for every choice of exponents. The sign
+restriction selects the direction of extrapolation. Even at the
+endpoint, \(f(t)=e^{-t}\) would violate the bound for \(q=1\)
+if negative real parts were allowed.
+
+\subsection{Two consequences and their context}
+
+At \(u=0\), the sum in \eqref{eq:K} is \(q^2\). Erd\'elyi
+\cite[Theorems 2.3, 2.6 and 2.12]{Erdelyi} proved an upper bound of
+\(\pi q/2\) for the uniform-to-\(L^2\) norm ratio on \(\FF_q\) over
+\([0,1]\), the endpoint lower bound \(q\) on \(\FF_q\), and the sharp
+endpoint inequality for real coefficients and nonnegative real exponents.
+Immediately after (1.7) in \cite[p.~436]{Erdelyi}, he asked whether
+the endpoint constant \(q\) extends to the Fourier class and possibly
+to \(\EE_q^+\), allowing an asymptotic factor \(1+o(1)\).
+Theorem~\ref{thm:main} gives the exact bound for each \(q\).
+
+\begin{corollary}\label{cor:uniform}
+For \(f\in\EE_q^+\) one has
+\begin{equation}\label{eq:end}
+ |f(0)|\le q\,\norm{f}_{L^2[0,1]}.
+\end{equation}
+For \(g\in\FF_q\) and \(a<b\) one has
+\begin{equation}\label{eq:uniform}
+ \norm{g}_{L^\infty[a,b]}\le\frac{q}{\sqrt{b-a}}\norm{g}_{L^2[a,b]} .
+\end{equation}
+Both constants are best possible.
+\end{corollary}
+\begin{proof}
+Only the second inequality needs explanation. For \(a<x<b\), apply
+\eqref{eq:end} after mapping \([0,1]\) linearly onto \([x,b]\)
+and then onto \([a,x]\) with reversed orientation. Adding the two
+bounds gives
+\[
+ (b-a)|g(x)|^2\le q^2\int_a^b|g(t)|^2\dd t .
+\]
+Continuity covers the endpoints, where \eqref{eq:main} gives sharpness
+after rescaling.
+\end{proof}
+
+Ruizhe Zhang \cite[Theorem 1.1]{Zhang} obtained the growth scale for
+extrapolation of sparse Fourier sums and computed an exact comparison
+for a weighted half-line norm. For the unweighted finite interval,
+the paragraph following (18) in \cite[p.~10]{Zhang} gives a Legendre
+lower bound by collision of frequencies and asks whether equality
+holds. The answer is affirmative.
+
+\begin{corollary}\label{cor:zhang}
+For \(x\ge1\),
+\begin{equation}\label{eq:zhang}
+ \sup_{0\ne g\in\FF_q}
+ \frac{|g(x)|^2}{\int_{-1}^1 |g(t)|^2\dd t}
+ =\frac12\sum_{j=0}^{q-1}(2j+1)P_j(x)^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The map \(g\mapsto f\), \(f(t)=g(1-2t)\), is a bijection of
+\(\FF_q\) onto itself. Take \(u=(x-1)/2\) in \eqref{eq:main} and
+use \(\int_0^1|f|^2=\tfrac12\int_{-1}^1|g|^2\).
+\end{proof}
+
+\smallskip
+\noindent\textit{Two signals consistent with the observations.}
+Suppose \(g_1,g_2\in\FF_q\) differ by at most \(\varepsilon\)
+in \(L^2[0,1]\). Their difference has at most \(2q\) frequencies.
+Theorem~\ref{thm:main} and reflection therefore give
+\[
+ |g_1(1+u)-g_2(1+u)|\le\varepsilon\sqrt{K_{2q}(u)} .
+\]
+This factor is sharp. Every sum in \(\FF_{2q}\) can be split into
+two groups of at most \(q\) terms, with the second group negated
+to obtain a difference. If the two signals use the same list of
+\(q\) frequencies, the bound improves to \(\varepsilon\sqrt{K_q(u)}\).
+
+\subsection{Which spectra are nearly extremal?}
+
+For a tuple \(w=(w_1,\ldots,w_q)\) of distinct exponents in the closed
+right half-plane define
+\[
+ V_w=\spanC_{\C}\{e^{w_1t},\ldots,e^{w_qt}\},\qquad
+ \CC_u(w)=\sup_{0\ne f\in V_w}
+       \frac{|f(-u)|^2}{\int_0^1 |f(t)|^2\dd t}.
+\]
+Adding a common purely imaginary number to the exponents preserves
+\(\CC_u\). With \(\bar\lambda=q^{-1}\sum_\ell\im w_\ell\), the two
+quantities invariant under this modulation that we shall use are
+\[
+ A=\sum_{\ell=1}^q\re w_\ell,\qquad
+ S=\sum_{\ell=1}^q(\im w_\ell-\bar\lambda)^2 .
+\]
+
+\begin{theorem}[Stability]\label{thm:stability}
+Fix \(q\ge2\) and \(u\ge0\). For distinct exponents as above,
+\begin{equation}\label{eq:global}
+ K_q(u)-\CC_u(w)\asymp_{q,u}\min\{1,A+S\}.
+\end{equation}
+More precisely, writing \(a=1+2u\) and \(p_j=P_j(a)\), one has
+as \(A+S\to0\)
+\begin{equation}\label{eq:local}
+\begin{split}
+ K_q(u)-\CC_u(w)
+ &= A\,p_{q-1}p_q\\
+ &\quad+\frac{S}{4}\left(
+    \frac{p_{q-2}p_q}{2q-1}+\frac{p_{q-1}p_{q+1}}{2q+1}
+                     \right)+O_{q,u}\big((A+S)^2\big).
+\end{split}
+\end{equation}
+The error is uniform in the relative separations of the exponents.
+\end{theorem}
+
+For fixed \(q\) and \(u\), the best squared ratio for a sequence of
+spectra therefore tends to \(K_q(u)\) if and only if, after removing
+a common frequency from each spectrum, all exponents tend to zero.
+The coefficients may be optimized for each spectrum.
+Here \(\asymp_{q,u}\) means upper and lower bounds by positive
+constant multiples, with constants depending only on \(q,u\). At the
+endpoint the expansion reduces to
+\begin{equation}\label{eq:localendpoint}
+ q^2-\CC_0(w)=A+\frac{q}{4q^2-1}S+O_q\big((A+S)^2\big).
+\end{equation}
+For example, the frequencies \(0,h\) give
+\(\CC_0(0,\ii h)=4-h^2/15+O(h^4)\) as \(h\to0\), \(h\ne0\).
+See Remark~\ref{rem:two} for the exact formula. At \(h=0\) the
+two exponentials span just the constants.
+This loss of dimension explains the distinctness assumption in
+Theorem~\ref{thm:stability}. In particular, for \(q\ge2\) no single
+sum attains \eqref{eq:main}. For a repeated exponent or a vanishing
+coefficient this also follows from \(K_{q-1}(u)<K_q(u)\).
+
+\subsection{Outline of the proof}
+
+On a finite grid, predicting one value from a list of samples is a
+linear operation. The Euclidean norm of the prediction weights
+bounds the largest possible ratio between that value and the sample
+norm. Section~\ref{sec:split} shows that weights which work for
+polynomials can be replaced by weights which work for a prescribed
+list of exponentials, with no increase in norm. The replacement
+weights may depend on the exponents. Section~\ref{sec:interval}
+passes to the interval and proves sharpness.
+
+The transfer also quantifies how much the norm decreases.
+Section~\ref{sec:deficit} uses this decrease to show that
+near equality forces the frequencies to cluster.
+Section~\ref{sec:expansion} computes the loss within a cluster.
+The exponential basis becomes singular in the limit, so we use
+initial data for a differential equation as coordinates.
+
+\subsection{Related work}
+
+A prediction formula on a grid amounts to a polynomial interpolation
+problem with a constraint on its low-degree coefficients. The link
+between interpolation on the circle and exponential sums occurs in
+Denisov \cite[proof of Lemma 4.2]{Denisov}. Ostrovskii
+\cite[Proposition C.2]{Ostrovskii} calculates the asymptotic squared
+norm of a minimum-norm one-sided reproducing filter for the polynomial
+space. McBee \cite[Theorem 2 and Corollary 3.1]{McBee} gives
+bounds up to constants for evaluation within a grid and an interval.
+
+The comparison here keeps the grid finite. The key step replaces
+a zero of multiplicity \(q\) at \(1\) by a prescribed list of zeros
+while preserving the degree bound and a gap in the coefficients.
+A simplex average accomplishes the replacement. The variance in
+this average yields the stability estimate.
+
+\section{A contraction that moves prescribed zeros}\label{sec:split}
+
+Suppose \(b_0,\ldots,b_n\) predict \(R(-m)\) from
+\(R(0),\ldots,R(n)\) for every polynomial \(R\) of degree less than
+\(q\). As we verify below, this means that
+\(1-\sum_{j=0}^n b_jz^{m+j}\) has a zero of order at least \(q\)
+at \(1\). To predict the sequence \(\xi^j\) we need
+a zero at \(\xi\). The next lemma moves the zeros without increasing
+the sum of squares of the coefficients.
+
+Write \(\D\) for the open unit disc and \(\T=\partial\D\). We use
+the Hardy space norm
+\[
+ \norm{H}_{H^2}^2
+ =\sup_{0<r<1}\int_0^{2\pi}|H(re^{\ii\theta})|^2
+       \frac{\dd\theta}{2\pi}
+ =\sum_{k\ge0}|h_k|^2,\qquad H(z)=\sum_{k\ge0}h_kz^k .
+\]
+Let \(T=(T_1,\ldots,T_q)\) be uniformly distributed on the simplex
+\(\Delta=\{t\in[0,1]^q:\sum t_\ell=1\}\). Its density in the first
+\(q-1\) coordinates is \((q-1)!\). For \(q=1\) take \(T_1=1\).
+Write \(\Var X=\E|X-\E X|^2\) for complex random variables.
+
+\begin{lemma}[Splitting a zero]\label{lem:split}
+Let \(|\alpha_\ell|\le1\), and for \(z\in\D\) put
+\begin{equation}\label{eq:phi}
+ A_T(z)=\sum_{\ell=1}^q\frac{T_\ell}{1-\alpha_\ell z},
+ \qquad \phi_T(z)=1-\frac1{A_T(z)} .
+\end{equation}
+If \(p(z)=(1-z)^q g(z)\) with \(g\) a polynomial, then
+\begin{equation}\label{eq:split}
+ F(z):=\E p(\phi_T(z))
+  =\prod_{\ell=1}^q(1-\alpha_\ell z)\,
+       \E g\left(z\sum_{\ell=1}^q T_\ell\alpha_\ell\right).
+\end{equation}
+In particular \(F\) extends to a polynomial of degree at most \(\deg p\).
+If \(p(z)=1+O(z^m)\) at zero, the same holds for \(F\).
+For every \(z\in\D\),
+\begin{equation}\label{eq:defect}
+ \norm{p}_{H^2}^2-\norm{F}_{H^2}^2
+ \ \ge\ (1-|z|^2)\Var\big(p(\phi_T(z))\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the simplex calculation explicitly. It is a polynomial
+case of the Euler transformation for Carlson's Dirichlet averages
+\cite{Carlson}. For complex \(c_\ell\) with positive real parts,
+\begin{equation}\label{eq:dirichlet}
+ \E\left(\sum_{\ell=1}^q T_\ell c_\ell\right)^{-q}
+       =\prod_{\ell=1}^q c_\ell^{-1}.
+\end{equation}
+Indeed, integrate \(\exp(-\sum c_\ell x_\ell)\) over the positive
+orthant. The product of the one-dimensional integrals is the
+right-hand side. Setting \(x_\ell=r t_\ell\), where
+\(r=\sum x_\ell\), gives the Jacobian \(r^{q-1}\). The radial
+integral yields \((q-1)!(\sum t_\ell c_\ell)^{-q}\), as required.
+Absolute convergence justifies both evaluations.
+
+Fix \(z\in\D\), set \(a_\ell=(1-\alpha_\ell z)^{-1}\), and write
+\(A=\sum T_\ell a_\ell\) and \(B=\sum T_\ell/a_\ell\).
+Each \(a_\ell\) has real part greater than \(1/2\). Applying
+\eqref{eq:dirichlet} twice for sufficiently small complex \(s\) gives
+\[
+ \E(A-s)^{-q}=\prod_{\ell=1}^q(a_\ell-s)^{-1}
+  =\left(\prod_{\ell=1}^q a_\ell^{-1}\right)\E(1-sB)^{-q}.
+\]
+Both power series converge uniformly on \(\Delta\) for \(|s|\)
+small. Comparing coefficients of \(s^k\) and cancelling
+\(\binom{q+k-1}{k}\) shows that
+\[
+ \E A^{-q-k}=\left(\prod_{\ell=1}^q a_\ell^{-1}\right)\E B^k .
+\]
+By expanding the polynomial, we may replace \(A^{-k}\) on the left and \(B^k\) on
+the right by \(g(1-A^{-1})\) and \(g(1-B)\), respectively.
+This proves \eqref{eq:split} and the degree bound.
+
+Since \(\re A>1/2\), we have \(|1-A^{-1}|<1\).
+Thus \(\phi_T\) maps \(\D\) into itself and fixes zero. Schwarz's
+lemma gives \(|\phi_T(z)|\le |z|\) uniformly in \(T\), proving the
+assertion about the initial coefficients.
+
+Put \(H_T=p\circ\phi_T\). Littlewood's subordination principle
+\cite[\S3.15]{Shapiro} gives \(\norm{H_T}_{H^2}\le\norm{p}_{H^2}\).
+In the present case, let \(U\) be the harmonic extension of the
+boundary values of \(|p|^2\). Then \(|H_T|^2\le U\circ\phi_T\) by
+subharmonicity. The latter function is harmonic and its circular
+means equal \(U(0)=\norm{p}_{H^2}^2\).
+
+Apply the variance identity to the Taylor coefficients of \(H_T\)
+and sum. Coefficients commute with expectation by Cauchy's formula
+on compact subdiscs. Hence
+\[
+ \norm{p}_{H^2}^2-\norm{F}_{H^2}^2
+ \ge \E\norm{H_T-F}_{H^2}^2 .
+\]
+Finally, Cauchy--Schwarz on the Taylor series gives
+\((1-|z|^2)|H(z)|^2\le\norm{H}_{H^2}^2\). Apply this to \(H_T-F\)
+and take expectations to obtain \eqref{eq:defect}.
+\end{proof}
+
+\subsection{Transfer of extrapolation weights}
+
+Let \(\PP_{q-1}\) be the complex polynomials of degree less than \(q\).
+Fix integers \(n\ge q-1\) and \(m\ge1\). Suppose weights \(b_j\)
+reproduce evaluation \(m\) steps before the first sample, so that
+\begin{equation}\label{eq:repro}
+ R(-m)=\sum_{j=0}^n b_j R(j)\qquad(R\in\PP_{q-1}).
+\end{equation}
+The gap between \(-m\) and the first sample is the reason for
+preserving the initial coefficients in Lemma~\ref{lem:split}.
+
+\begin{proposition}\label{prop:transfer}
+For any \(\xi_1,\ldots,\xi_q\in\C\) with \(|\xi_\ell|\ge1\)
+there are weights \(d_0,\ldots,d_n\) such that
+\begin{equation}\label{eq:transfer}
+ \sum_{j=0}^n d_j\xi_\ell^{\,j}=\xi_\ell^{-m}
+ \quad(1\le\ell\le q),\qquad
+ \sum_{j=0}^n |d_j|^2\le\sum_{j=0}^n |b_j|^2 .
+\end{equation}
+More precisely, for \(p(z)=1-\sum_{j=0}^n b_jz^{m+j}\) and
+\(\phi_T\) as in \eqref{eq:phi} with \(\alpha_\ell=\xi_\ell^{-1}\),
+these weights satisfy
+\begin{equation}\label{eq:transferloss}
+ \sum_{j=0}^n |b_j|^2-\sum_{j=0}^n |d_j|^2
+ \ \ge\ (1-|z|^2)\Var\big(p(\phi_T(z))\big)
+ \qquad(z\in\D).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{eq:repro} to the polynomials
+\(R(t)=\binom{m+t}{k}\), \(0\le k<q\), using the falling factorial
+definition. The coefficient of \((z-1)^k\) in \(p(z)\) is
+\(\mathbf 1_{\{k=0\}}-\sum_j b_j\binom{m+j}{k}=0\).
+Thus \((1-z)^q\) divides \(p\).
+Lemma~\ref{lem:split} gives
+\[
+ F(z)=1-\sum_{j=0}^n d_j z^{m+j},
+ \qquad \prod_{\ell=1}^q (1-z/\xi_\ell)\ \mid\ F(z).
+\]
+Here both the degree bound and the gap at zero have been used.
+The polynomial in \eqref{eq:split} vanishes at each \(\xi_\ell\),
+including nodes outside the disc. Dividing the identity
+\(F(\xi_\ell)=0\) by \(\xi_\ell^m\) gives the reproduction identities.
+In the norm difference the constant coefficients cancel by Parseval,
+so \eqref{eq:defect} gives \eqref{eq:transferloss}.
+\end{proof}
+
+In particular the grid has its own sharp comparison. Define
+\[
+ D_{n,q}(m)=\max_{0\ne R\in\PP_{q-1}}
+   \frac{|R(-m)|^2}{\sum_{j=0}^n |R(j)|^2}.
+\]
+For \(Y(j)=\sum_{\ell=1}^q c_\ell \xi_\ell^j\) as in the proposition,
+\begin{equation}\label{eq:discrete}
+ |Y(-m)|^2\le D_{n,q}(m)\sum_{j=0}^n |Y(j)|^2 .
+\end{equation}
+Indeed, polynomial sampling is injective, and the evaluation
+functional on its range has norm \(\sqrt{D_{n,q}(m)}\).
+Extending by zero on the orthogonal complement gives weights in
+\eqref{eq:repro} with \(\sum |b_j|^2=D_{n,q}(m)\).
+Apply \eqref{eq:transfer} and Cauchy--Schwarz. Conversely, for a
+maximizing \(R\) take
+\(Y(j)=R((e^{\ii\varepsilon j}-1)/(\ii\varepsilon))\).
+For small \(\varepsilon>0\) this uses at most \(q\) unit nodes and
+converges to \(R\) at all the points in \eqref{eq:discrete}.
+Thus the inequality is sharp even for nodes on \(\T\).
+
+\section{Passage to an interval}\label{sec:interval}
+
+Fix \(u\ge0\). Write the shifted orthonormal basis as a real column
+vector and its reproducing polynomial as
+\[
+ B(t)=\big(\sqrt{2j+1}\,P_j(1-2t)\big)_{j=0}^{q-1},\qquad
+ k_u(t)=B(-u)\tr B(t).
+\]
+Thus \(\int_0^1 k_u(t) R(t)\dd t=R(-u)\) for \(R\in\PP_{q-1}\),
+and
+\begin{equation}\label{eq:kernel}
+ \int_0^1 k_u(t)^2\dd t=k_u(-u)=K_q(u).
+\end{equation}
+We use the standard Legendre normalization
+\cite[Table 18.3.1 and (18.5.7)]{DLMF}. In particular,
+\begin{equation}\label{eq:binomial}
+ P_j(1+2u)=\sum_{\ell=0}^j
+       \binom{j}{\ell}\binom{j+\ell}{\ell}u^\ell\ge1 .
+\end{equation}
+
+\subsection{The upper bound}
+
+For \(n\ge\max\{1,q-1\}\), put \(m=\lfloor un\rfloor+1\),
+\(y_n=-m/n\) and \(t_j=j/n\). The positive step \(m\) permits the
+same proof at the endpoint \(u=0\). Let
+\[
+ G_n=\frac1{n+1}\sum_{j=0}^n B(t_j)B(t_j)\tr,\qquad
+ k_n(t)=B(y_n)\tr G_n^{-1}B(t).
+\]
+The matrix \(G_n\) is positive definite since a polynomial of degree
+less than \(q\) vanishing at all the \(t_j\) is zero. Riemann sums give
+\(G_n\to I\), so \(k_n\to k_u\) uniformly on \([0,1]\).
+The real weights \(b_j=k_n(t_j)/(n+1)\) satisfy
+\begin{equation}\label{eq:weights}
+ \sum_{j=0}^n b_j B(t_j)=B(y_n),\qquad
+ (n+1)\sum_{j=0}^n b_j^2=B(y_n)\tr G_n^{-1}B(y_n)\longrightarrow K_q(u).
+\end{equation}
+Applying the first identity to \(t\mapsto R(nt)\) proves
+\eqref{eq:repro}.
+
+For \(f(t)=\sum_\ell c_\ell e^{w_\ell t}\in\EE_q^+\) use
+\(\xi_\ell=e^{w_\ell/n}\) in Proposition~\ref{prop:transfer}.
+These nodes have modulus at least one. The transferred weights give
+\(f(y_n)=\sum d_j f(t_j)\), whence
+\begin{equation}\label{eq:cs}
+ |f(y_n)|^2
+ \le \left((n+1)\sum_{j=0}^n |d_j|^2\right)
+      \left(\frac1{n+1}\sum_{j=0}^n |f(t_j)|^2\right).
+\end{equation}
+The first factor has limit superior at most \(K_q(u)\) by
+\eqref{eq:transfer} and \eqref{eq:weights}. The second tends to
+\(\int_0^1|f|^2\). Since \(y_n\to-u\), this proves the upper bound.
+
+\subsection{Sharpness}
+
+Let \(d=q-1\). By \eqref{eq:binomial} the polynomial \(k_u\)
+has degree \(d\) with some leading coefficient \(c\ne0\).
+For \(\varepsilon>0\) put
+\[
+ f_\varepsilon(t)=k_u\left(
+    \frac{e^{\ii\varepsilon t}-1}{\ii\varepsilon}\right)
+ =\sum_{\ell=0}^d c_\ell(\varepsilon)e^{\ii\ell\varepsilon t}.
+\]
+The binomial expansion gives
+\[
+ (\ii\varepsilon)^d c_\ell(\varepsilon)
+     \longrightarrow c\,(-1)^{d-\ell}\binom d\ell\ne0
+ \qquad (0\le\ell\le d).
+\]
+Hence all \(q\) amplitudes are nonzero for sufficiently small
+\(\varepsilon\). Uniform convergence to \(k_u\) on \([-u,1]\)
+and \eqref{eq:kernel} show that the quotient in \eqref{eq:main}
+tends to \(K_q(u)\). This completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{A deficit for separated spectra}\label{sec:deficit}
+
+The pointwise variance in \eqref{eq:transferloss} is useful only
+if it survives the grid limit. We evaluate it at a point approaching
+the unit circle on the scale \(1/n\). Define the entire function
+\begin{equation}\label{eq:L}
+ L(z)=1-\int_0^1 k_u(t)e^{-(u+t)z}\dd t .
+\end{equation}
+Reproduction of constants gives \(L(0)=0\), whereas
+\(L(x)\to1\) as \(x\to+\infty\) by dominated convergence.
+In particular \(L\) is nonconstant. On \(\re z\ge0\) it is bounded
+by \(1+\int_0^1|k_u(t)|\dd t\).
+
+\begin{lemma}\label{lem:deficit}
+For \(s>0\) and a fixed tuple \(w\) as in Theorem~\ref{thm:stability},
+put
+\[
+ \sigma_T=\left(\sum_{\ell=1}^q\frac{T_\ell}{s+w_\ell}\right)^{-1}.
+\]
+Then
+\begin{equation}\label{eq:variance}
+ K_q(u)-\CC_u(w)\ge 2s\,\Var\big(L(\sigma_T)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the weights of \eqref{eq:weights} and write
+\(p_n(z)=1-\sum b_j z^{m+j}\). Let \(\phi_{n,T}\) denote
+\eqref{eq:phi} for \(\alpha_\ell=e^{-w_\ell/n}\) and
+put \(r_n=e^{-s/n}\). Uniformly in \(T\),
+\[
+ \frac1n\sum_{\ell=1}^q
+  \frac{T_\ell}{1-e^{-(s+w_\ell)/n}}
+ =\sum_{\ell=1}^q\frac{T_\ell}{s+w_\ell}+O_{s,w}(n^{-1}).
+\]
+For this fixed tuple the real part of the sum on the right is at
+least \(\min_\ell\re(1/(s+w_\ell))>0\). Inverting gives
+\[
+ \phi_{n,T}(r_n)=1-\frac{\sigma_T}{n}+O_{s,w}(n^{-2}).
+\]
+Taking the logarithm near \(1\) and using \(m/n=u+O(n^{-1})\) shows
+that, uniformly in \(T\) and \(0\le j\le n\),
+\[
+ \phi_{n,T}(r_n)^{m+j}
+   =e^{-(u+t_j)\sigma_T}+O_{s,w,u}(n^{-1}).
+\]
+Consequently
+\[
+ p_n(\phi_{n,T}(r_n))
+ =1-\frac1{n+1}\sum_{j=0}^n k_n(t_j)\phi_{n,T}(r_n)^{m+j}
+ \longrightarrow L(\sigma_T)
+\]
+uniformly in \(T\), since the limiting integrand is continuous on
+\([0,1]\times\Delta\). The variances therefore converge.
+
+Multiply \eqref{eq:transferloss} at \(z=r_n\) by \(n+1\).
+As \((n+1)(1-r_n^2)\to2s\), the first factor in
+\eqref{eq:cs} has limit superior at most
+\(K_q(u)-2s\Var(L(\sigma_T))\). The weights are independent of
+the amplitudes. Passing to the limit for each \(f\in V_w\) and
+taking the supremum proves \eqref{eq:variance}.
+\end{proof}
+
+\begin{proposition}\label{prop:compact}
+For fixed \(q\ge2\) and \(u\ge0\), if
+\(\CC_u(w^{(j)})\to K_q(u)\), then \(A(w^{(j)})+S(w^{(j)})\to0\).
+\end{proposition}
+\begin{proof}
+Choose \(f_j\in V_{w^{(j)}}\) with \(\norm{f_j}_{L^2[0,1]}=1\)
+and \(|f_j(-u)|^2\to K_q(u)\).
+First we claim that the smallest real part of the exponents tends
+to zero. Otherwise some subsequence has all real parts at least
+\(\delta>0\). Applying Theorem~\ref{thm:main} to
+\(e^{-\delta t}f_j(t)\) gives
+\[
+ e^{2\delta u}|f_j(-u)|^2\le K_q(u)
+   \int_0^1 e^{-2\delta t}|f_j(t)|^2\dd t\le K_q(u).
+\]
+For \(u>0\) the factor \(e^{2\delta u}\) already gives a contradiction.
+For \(u=0\) the integral must tend to \(1\), forcing
+\(\int_{1/2}^1|f_j|^2\to0\). But the same theorem applied to
+\(t\mapsto f_j((1+t)/2)\) gives
+\[
+ |f_j(0)|^2\le 2K_q(1)\int_{1/2}^1|f_j(t)|^2\dd t ,
+\]
+again a contradiction.
+
+Relabel so that the first exponent has smallest real part, and
+subtract its imaginary part times \(\ii\) from all the exponents.
+Now \(w_1^{(j)}\to0\). Fix \(s>0\). From any subsequence we can
+extract a further one for which
+\[
+ \beta_\ell^{(j)}=(s+w_\ell^{(j)})^{-1}\longrightarrow \beta_\ell
+ \quad(1\le\ell\le q).
+\]
+Indeed \(|\beta_\ell^{(j)}|\le1/s\), and we have \(\beta_1=1/s\)
+and \(\re\beta_\ell\ge0\). This compactification permits some
+exponents to escape to infinity.
+
+For \(T\) in the relative interior of \(\Delta\),
+\(\re\sum T_\ell\beta_\ell\ge T_1/s>0\). Boundedness of \(L\)
+on the right half-plane and dominated convergence in
+\eqref{eq:variance} give
+\[
+ \Var\left(L\left(\Big(\sum_{\ell=1}^q T_\ell\beta_\ell\Big)^{-1}
+        \right)\right)=0 .
+\]
+The function inside the variance is continuous on the relative
+interior, where the distribution has full support. It is therefore
+constant there. If two \(\beta_\ell\) differed, varying their weights
+in opposite directions would produce a nontrivial line segment of
+sums in the open right half-plane. The identity theorem applied to
+\(z\mapsto L(1/z)\) there would make \(L\) constant, contrary
+to \eqref{eq:L}. Thus every \(\beta_\ell=1/s\).
+Along the extracted subsequence every modulated exponent tends to
+zero. The subsequence criterion proves the assertion.
+\end{proof}
+
+\section{The expansion at a collision}\label{sec:expansion}
+
+To prove \eqref{eq:local}, we need coordinates for the exponential
+space that remain regular when several frequencies become much
+closer to one another than to the others. We use the initial data
+of the differential equation satisfied by the sum. The calculation
+will also explain why only the highest two Legendre degrees enter
+the coefficient of \(S\).
+
+\subsection{Regular coordinates}
+
+Remove the common imaginary part \(\ii\bar\lambda\) by modulation,
+and write \(h=\sqrt{A+S}\). Since the exponents are distinct and
+\(q\ge2\), we have \(h>0\). Write the resulting exponents as
+\[
+ w_\ell=h^2\rho_\ell+\ii h\nu_\ell,\qquad
+ \rho_\ell\ge0,\quad \sum_\ell\nu_\ell=0,\quad
+ R:=\sum_\ell\rho_\ell,\quad M:=\sum_\ell\nu_\ell^2,\quad R+M=1 .
+\]
+Thus \(A=h^2R\), \(S=h^2M\), and the pairs \((\rho,\nu)\)
+belong to the compact set specified by these constraints, which
+allows coincidences. Replace \(h\) temporarily by a real parameter
+\(\tau\).
+
+Change variables to \(y=1-2t\). The interval measure becomes
+\(\dd y/2\) on \([-1,1]\), and the evaluation point becomes
+\(a=1+2u\). Write \(D=\mathrm d/\mathrm dy\). Apart from nonzero
+constant factors, the basis functions are
+\(\exp(-(\tau^2\rho_\ell+\ii\tau\nu_\ell)y/2)\).
+For \(\tau\ne0\) and distinct pairs
+\((\rho_\ell,\nu_\ell)\), their span is the solution space of
+\begin{equation}\label{eq:ode}
+ \mathcal L_\tau g=0,\qquad
+ \mathcal L_\tau=
+ \prod_{\ell=1}^q\left(D+\frac{\tau^2\rho_\ell+\ii\tau\nu_\ell}{2}\right).
+\end{equation}
+Indeed the roots are distinct and the Wronskian at zero is a
+nonzero Vandermonde determinant. At \(\tau=0\) the solution space is
+\(\PP_{q-1}\). This continuation of the spaces retains dimension
+\(q\) at zero.
+
+Write \(B_k(y)=\sqrt{2k+1}\,P_k(y)\) for \(k\ge0\).
+Let \(\Pi\) denote orthogonal projection onto \(\PP_{q-1}\)
+in \(L^2([-1,1],\dd y/2)\). For \(0\le k<q\) let \(f_k(\tau,y)\) solve
+\eqref{eq:ode} with initial derivatives of orders \(0,\ldots,q-1\)
+at \(y=0\) equal to those of \(B_k\). The matrix exponential for
+the associated first-order system shows that \(f_k\) is analytic
+in \(\tau\), with all fixed-order derivatives uniformly bounded
+on compact sets of \((\tau,y,\rho,\nu)\). In particular, expansions
+below are uniform for \(-1\le y\le a\).
+
+At \(\tau=0\) one has \(f_k=B_k\). Hence for small \(|\tau|\)
+there is a unique change of basis to solutions \(g_k\) satisfying
+\begin{equation}\label{eq:projection}
+ \Pi g_k=B_k,\qquad 0\le k<q .
+\end{equation}
+It is given by the inverse of the matrix of projected coefficients
+of the \(f_k\), which equals the identity at zero. Compactness of
+the parameter set gives a common neighbourhood of invertibility.
+
+\subsection{First variation of the space}
+
+Using \(\sum\nu_\ell=0\) and
+\(\sum_{i<j}\nu_i\nu_j=-M/2\), we obtain the coefficientwise expansion
+\begin{equation}\label{eq:operator}
+ \mathcal L_\tau
+ =D^q+\tau^2\left(\frac R2D^{q-1}+\frac M8D^{q-2}\right)+O_q(\tau^3).
+\end{equation}
+For \(d=1,2\), let \(H_{k,d}\) be the polynomial determined by
+\[
+ D^qH_{k,d}=D^{q-d}B_k,\qquad
+ D^jH_{k,d}(0)=0\quad(0\le j<q).
+\]
+Comparing powers of \(\tau\) in the initial value problem gives
+\[
+ f_k=B_k-\tau^2 J_k+O_{q,u}(\tau^3),\qquad
+ J_k=\frac R2 H_{k,1}+\frac M8 H_{k,2}.
+\]
+Inverting the projected coefficient matrix through order two gives
+\begin{equation}\label{eq:graph}
+ g_k=B_k-\tau^2(I-\Pi)J_k+O_{q,u}(\tau^3).
+\end{equation}
+In fact the change of basis adds \(\tau^2\Pi J_k\) at this order,
+as follows directly from \eqref{eq:projection}.
+
+Let \(G\) be the Gram matrix \(G_{jk}=\int_{-1}^1
+\overline{g_j(y)}g_k(y)\,\dd y/2\), and let \(v\) be the row
+\((g_k(a))_{k=0}^{q-1}\), suppressing \(\tau\) in the arguments.
+By \eqref{eq:projection}, \(g_k-B_k\) is orthogonal to all the
+\(B_j\) with \(j<q\), so \(G=I+O_{q,u}(\tau^4)\).
+The squared evaluation norm of the solution space is
+\(C(\tau)=vG^{-1}v^*\). This formula follows by taking the supremum
+of \(|vc|^2/(c^*Gc)\) over nonzero columns \(c\). In particular,
+\(C(h)=\CC_u(w)\) and \(C(0)=K_q(u)\). By \eqref{eq:graph},
+\begin{equation}\label{eq:variation}
+ K_q(u)-C(\tau)
+ =2\tau^2\sum_{k=0}^{q-1}B_k(a)\big[(I-\Pi)J_k\big](a)
+       +O_{q,u}(\tau^4).
+\end{equation}
+To justify the fourth-order remainder, \(C\) is real analytic near
+zero and \(C(-\tau)=C(\tau)\) by complex conjugation of
+\eqref{eq:ode}. Thus the cubic term vanishes. The uniform bounds on
+the matrix exponential and the two matrix inverses give a uniform
+bound on the fourth derivative. This argument works up to the
+boundary of the compact parameter set, using the solution space
+of the equation even for coincident roots.
+
+\subsection{The top two degrees}
+
+Write \(\ell_k=\sqrt{2k+1}\,2^{-k}\binom{2k}{k}\) for the
+leading coefficient of \(B_k\).
+For \(k<q-d\) we have \(H_{k,d}=0\). Otherwise \(H_{k,d}\) has
+degree \(k+d\), leading coefficient \(\ell_k k!/(k+d)!\) and
+the parity of \(k+d\). As \(k+d\le q+1\), parity leaves only
+the top Legendre term after projection. Thus
+\[
+ (I-\Pi)H_{k,d}=
+ \frac{\ell_k k!}{\ell_{k+d}(k+d)!}\,B_{k+d},
+ \qquad q-d\le k<q.
+\]
+Since
+\[
+ \frac{\ell_k k!}{\ell_{k+1}(k+1)!}
+   =\frac{1}{\sqrt{(2k+1)(2k+3)}},
+\]
+substitution of the leading coefficients gives
+\begin{align*}
+ \sum_{k=0}^{q-1}B_k(a)\big[(I-\Pi)H_{k,1}\big](a)
+    &=p_{q-1}p_q,\\
+ \sum_{k=0}^{q-1}B_k(a)\big[(I-\Pi)H_{k,2}\big](a)
+    &=\frac{p_{q-2}p_q}{2q-1}+\frac{p_{q-1}p_{q+1}}{2q+1}.
+\end{align*}
+Now \eqref{eq:variation} at \(\tau=h\) proves \eqref{eq:local}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:stability}]
+By \eqref{eq:binomial} both coefficients in \eqref{eq:local} are
+positive. This gives \eqref{eq:global} when \(A+S\) is sufficiently
+small. On \(A+S\ge\eta\) for any fixed \(\eta>0\),
+Proposition~\ref{prop:compact} bounds the deficit away from zero,
+while \(K_q(u)\) bounds it above. Combining the two regions proves
+\eqref{eq:global}.
+\end{proof}
+
+\begin{remark}[Two frequencies]\label{rem:two}
+For \(q=2\) the expansion can be read directly from an exact formula.
+Let the frequencies be \(0,h\), \(h\ne0\), and write
+\(b=h/2\), \(a=1+2u\) and \(s_b=\sin(b)/b\). Modulation and the
+change of variables \(y=1-2t\) give the orthogonal basis
+\(\cos(by/2),\sin(by/2)\) for the transformed space. Their squared
+norms for \(\dd y/2\) are \((1+s_b)/2\) and \((1-s_b)/2\).
+Consequently
+\[
+ \CC_u(0,\ii h)
+   =\frac{2\cos^2(ba/2)}{1+s_b}+\frac{2\sin^2(ba/2)}{1-s_b}
+   =\frac{2(1-s_b\cos(ba))}{1-s_b^2}.
+\]
+For \(a=1\) this yields \(4-h^2/15+O(h^4)\), as in
+\eqref{eq:localendpoint}. As \(h\to0\), the cosine contribution tends to
+\(1\) and the sine contribution tends to \(3a^2\). The latter is
+lost when the frequencies coincide exactly.
+\end{remark}
+
+\section*{Formal verification and use of AI}\label{sec:methods}
+
+The Lean~4.19.0 formalization with Mathlib v4.19.0 proves
+Theorem~\ref{thm:main}, the sharp endpoint bound \eqref{eq:end}
+and Corollary~\ref{cor:zhang}. In the grid argument it uses finite
+quadrature and a coefficient recurrence in place of the analytic
+averaging argument in Section~\ref{sec:split}. The deduction of
+\eqref{eq:uniform}, the variance bound and the stability theorem
+are analytic arguments outside the formalization. No proof in this
+paper relies on a numerical computation.
+
+The author directed the investigation of sharp bounds and attainability
+and requested searches for counterexamples and formal verification.
+OpenAI ChatGPT and Codex (GPT-6) were used extensively in developing
+the mathematics, constructing and checking proofs, reviewing the
+literature and drafting the paper. In particular, AI agents developed
+the stability argument and expansion, generated the Lean formalization
+and wrote the numerical checks.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+
+\bibitem{Carlson}
+B.~C. Carlson,
+\href{https://doi.org/10.1016/0022-247X(63)90067-2}{Lauricella's hypergeometric function \(F_D\)},
+\emph{J. Math. Anal. Appl.} \textbf{7} (1963), 452--470.
+
+\bibitem{Denisov}
+S. Denisov,
+\href{https://doi.org/10.1090/proc/12976}{On the size of the polynomials orthonormal on the unit circle with respect to a measure which is a sum of the Lebesgue measure and \(p\) point masses},
+\emph{Proc. Amer. Math. Soc.} \textbf{144} (2016), 1029--1039.
+
+\bibitem{Erdelyi}
+T. Erd\'elyi,
+\href{https://doi.org/10.1070/SM8670}{Inequalities for exponential sums},
+\emph{Sb. Math.} \textbf{208} (2017), 433--464.
+
+\bibitem{McBee}
+J. McBee,
+\href{https://hexagonmath.org/pdf/2612.01750v1}{Sharp leverage bounds for sparse Fourier sums},
+Hexagon preprint 2612.01750v1 (2026).
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.3}{\S18.3} and
+\href{https://dlmf.nist.gov/18.5.E7}{\S18.5, equation (18.5.7)}.
+
+\bibitem{Ostrovskii}
+D.~M. Ostrovskii,
+Near-optimal and tractable estimation under shift-invariance,
+\href{https://arxiv.org/abs/2411.03383v4}{arXiv:2411.03383v4} (2026).
+
+\bibitem{Shapiro}
+J.~H. Shapiro,
+\href{https://www.joelshapiro.org/Pubvit/Downloads/CompIntro/CompIntro.pdf}{Lectures on composition operators and analytic function theory},
+lecture notes, \S3.15.
+
+\bibitem{Zhang}
+R. Zhang,
+Optimal extrapolation bounds for sparse Fourier sums,
+\href{https://arxiv.org/abs/2607.10501v2}{arXiv:2607.10501v2} (2026).
+\end{thebibliography}
+\end{document}
